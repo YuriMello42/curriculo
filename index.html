@@ -16,7 +16,6 @@
       --text-muted: #52525b;
       --border: #e4e4e7;
       --accent: #111111;
-      --accent-soft: #27272a;
       --badge-bg: #f4f4f5;
       --badge-text: #27272a;
       --hero-bg: #0f0f10;
@@ -37,7 +36,6 @@
       --text-muted: #a1a1aa;
       --border: #27272a;
       --accent: #ffffff;
-      --accent-soft: #d4d4d8;
       --badge-bg: #27272a;
       --badge-text: #e4e4e7;
       --hero-bg: #111113;
@@ -73,6 +71,7 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
     .btn-tool {
@@ -115,38 +114,22 @@
       margin-bottom: 28px;
     }
 
-    .monogram-wrap {
+    .photo-wrap {
       position: relative;
       flex-shrink: 0;
+      width: 152px;
+      height: 152px;
     }
 
-    .monogram {
+    .profile-photo {
       width: 152px;
       height: 152px;
       border-radius: 24px;
-      background: var(--hero-card);
+      object-fit: cover;
+      object-position: 50% 20%;
       border: 2px solid #3f3f46;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-    }
-
-    .monogram strong {
-      font-size: 3.1rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: #ffffff;
-    }
-
-    .monogram span {
-      font-size: 0.68rem;
-      letter-spacing: 0.22em;
-      color: var(--hero-muted);
-      margin-top: 8px;
-      font-weight: 600;
+      display: block;
+      background: var(--hero-card);
     }
 
     .status-badge {
@@ -163,6 +146,7 @@
       align-items: center;
       gap: 6px;
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
     }
 
     .status-dot {
@@ -197,7 +181,7 @@
     }
 
     .hero-content h1 {
-      font-size: 2.4rem;
+      font-size: 2.3rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -205,13 +189,13 @@
     }
 
     .hero-role {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 500;
       color: #d4d4d8;
     }
 
     .hero-objective {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--hero-muted);
       max-width: 600px;
       line-height: 1.55;
@@ -484,7 +468,7 @@
       .hero {
         flex-direction: column;
         align-items: flex-start;
-        padding: 32px 26px;
+        padding: 32px 24px;
         gap: 28px;
       }
 
@@ -530,15 +514,6 @@
       .timeline-item.hidden {
         display: block !important;
       }
-      .profile-photo {
-  width: 152px;
-  height: 152px;
-  border-radius: 24px;
-  object-fit: cover;
-  object-position: center top;
-  border: 2px solid #3f3f46;
-  display: block;
-}
     }
   </style>
 </head>
@@ -546,13 +521,13 @@
   <div class="container">
     <!-- Barra de ações -->
     <div class="topbar">
-      <button class="btn-tool" id="themeToggle" type="button">Tema</button>
+      <button class="btn-tool" id="themeToggle" type="button">Tema Claro</button>
       <button class="btn-tool btn-primary" onclick="window.print()" type="button">Baixar PDF / Imprimir</button>
     </div>
 
-    <!-- Cabeçalho único corrigido -->
+    <!-- Cabeçalho com foto ajustada -->
     <header class="hero">
-      <div class="monogram-wrap">
+      <div class="photo-wrap">
         <img class="profile-photo" src="profile.jpg" alt="Yuri Albuquerque de Mello" />
         <span class="status-badge"><span class="status-dot"></span>Disponível</span>
       </div>
